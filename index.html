@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Average Calculator Tutorial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.25rem;
+        }
+        .collapsible-content.open {
+            max-height: 1200px; /* Adjust as needed */
+            padding: 1.25rem;
+        }
+        .step-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .code-editor-container {
+            background-color: #1E293B;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            overflow: hidden;
+        }
+        .code-editor-header {
+            background-color: #334155;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .code-editor-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .code-editor {
+            padding: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .fancy-button {
+            background-image: linear-gradient(to right, #4f46e5, #7c3aed);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .fancy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-indigo-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-12">
+            <div class="inline-block bg-white p-4 rounded-full shadow-lg mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calculator text-indigo-600"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            </div>
+            <h1 class="text-5xl font-bold text-gray-900 bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">From Concept to Code</h1>
+            <p class="text-xl text-gray-600 mt-2">Your interactive journey into averages, algorithms, and JavaScript.</p>
+        </header>
+
+        <div class="space-y-4">
+            <!-- Section 1: Learn the Concept -->
+            <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                <button class="w-full text-left p-5 font-semibold text-xl text-gray-800 flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleSection('concept')">
+                    <span class="flex items-center gap-3"><i data-lucide="brain-circuit"></i>Step 1: Understand the Concept</span>
+                    <i id="arrow-concept" data-lucide="chevron-down" class="transform transition-transform"></i>
+                </button>
+                <div id="content-concept" class="collapsible-content border-t border-gray-200">
+                    <p class="mb-4 text-lg">The "average" (or mean) is a single number that summarizes a group of numbers. It gives you a sense of the typical value in the set.</p>
+                    <div class="mt-6 p-6 border border-indigo-200 rounded-lg bg-indigo-50">
+                        <h3 class="font-semibold text-lg mb-4 text-center text-indigo-800">The 3-Step Recipe for an Average</h3>
+                         <div class="flex flex-col md:flex-row justify-around text-center gap-4">
+                            <div><span class="text-3xl font-bold text-indigo-600">1.</span> <p><strong>Sum Up:</strong> Add all numbers.</p></div>
+                            <div><span class="text-3xl font-bold text-indigo-600">2.</span> <p><strong>Count:</strong> See how many numbers.</p></div>
+                            <div><span class="text-3xl font-bold text-indigo-600">3.</span> <p><strong>Divide:</strong> Sum ÷ Count.</p></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-6 rounded-xl bg-white shadow-lg border">
+                        <h3 class="font-semibold text-xl mb-4 text-center">Interactive Calculator</h3>
+                        <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4 mb-4">
+                            <input type="number" id="num1" class="w-full md:w-1/4 p-3 border-2 border-gray-200 rounded-lg text-center text-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Score 1" value="80" oninput="calculateInteractiveAverage()">
+                            <span class="text-2xl font-bold text-gray-400">+</span>
+                            <input type="number" id="num2" class="w-full md:w-1/4 p-3 border-2 border-gray-200 rounded-lg text-center text-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Score 2" value="90" oninput="calculateInteractiveAverage()">
+                             <span class="text-2xl font-bold text-gray-400">+</span>
+                            <input type="number" id="num3" class="w-full md:w-1/4 p-3 border-2 border-gray-200 rounded-lg text-center text-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Score 3" value="100" oninput="calculateInteractiveAverage()">
+                        </div>
+                        <div class="text-center mt-6 bg-gray-100 p-4 rounded-lg">
+                            <p class="text-lg text-gray-600">Calculated Average:</p>
+                            <p id="interactive-result" class="text-5xl font-bold text-indigo-600">90.00</p>
+                            <p id="interactive-calculation" class="text-sm text-gray-500 mt-1">(80 + 90 + 100) / 3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Algorithm Corner -->
+            <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                <button class="w-full text-left p-5 font-semibold text-xl text-gray-800 flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleSection('algorithm')">
+                    <span class="flex items-center gap-3"><i data-lucide="clipboard-list"></i>Step 2: Create an Algorithm</span>
+                     <i id="arrow-algorithm" data-lucide="chevron-down" class="transform transition-transform"></i>
+                </button>
+                <div id="content-algorithm" class="collapsible-content border-t border-gray-200">
+                    <p class="mb-4 text-lg">An <strong>algorithm</strong> is a blueprint for solving a problem. It’s the step-by-step logic we create before writing a single line of code.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                        <div class="step-card bg-green-50 p-6 rounded-lg border border-green-200 text-center">
+                            <i data-lucide="download" class="mx-auto text-green-600 w-10 h-10 mb-2"></i>
+                            <h4 class="font-bold text-lg">Input</h4>
+                            <p>Get a list of numbers.</p>
+                        </div>
+                        <div class="step-card bg-blue-50 p-6 rounded-lg border border-blue-200 text-center">
+                            <i data-lucide="function-square" class="mx-auto text-blue-600 w-10 h-10 mb-2"></i>
+                            <h4 class="font-bold text-lg">Process</h4>
+                            <p>Sum them up and count them.</p>
+                        </div>
+                        <div class="step-card bg-purple-50 p-6 rounded-lg border border-purple-200 text-center">
+                           <i data-lucide="upload" class="mx-auto text-purple-600 w-10 h-10 mb-2"></i>
+                            <h4 class="font-bold text-lg">Output</h4>
+                            <p>Divide sum by count.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: JavaScript Coding Arena -->
+            <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                <button class="w-full text-left p-5 font-semibold text-xl text-gray-800 flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleSection('coding')">
+                     <span class="flex items-center gap-3"><i data-lucide="code-2"></i>Step 3: Write JavaScript Code</span>
+                     <i id="arrow-coding" data-lucide="chevron-down" class="transform transition-transform"></i>
+                </button>
+                <div id="content-coding" class="collapsible-content border-t border-gray-200">
+                    <p class="mb-6 text-lg">Let's translate our algorithm into JavaScript, learning the core building blocks of programming.</p>
+                    
+                    <!-- ... existing concept cards ... -->
+
+                    <h3 class="font-semibold text-xl mb-2 mt-8">Your Turn to Code!</h3>
+                    <p class="mb-4">Fill in the missing line in the function below to complete the average calculation.</p>
+
+                    <div class="code-editor-container mt-4">
+                        <div class="code-editor-header">
+                            <div class="code-editor-dot bg-red-500"></div>
+                            <div class="code-editor-dot bg-yellow-500"></div>
+                            <div class="code-editor-dot bg-green-500"></div>
+                        </div>
+                        <div class="code-editor">
+<pre class="text-gray-400"><code id="code-template" class="language-js">
+function calculateAverage(numbers) {
+  <span class="text-purple-400">let</span> sum = <span class="text-yellow-400">0</span>;
+
+  <span class="text-purple-400">for</span> (<span class="text-purple-400">let</span> i = <span class="text-yellow-400">0</span>; i < numbers.length; i++) {
+    sum += numbers[i];
+  }
+
+  <span class="text-green-400">// YOUR CODE HERE: Calculate the average</span>
+  <textarea id="code-editor" class="w-full h-8 bg-transparent text-white font-mono p-0" style="outline: none; resize: none; border: none;" spellcheck="false"></textarea>
+
+  <span class="text-pink-400">return</span> average;
+}
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Run your code -->
+            <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                 <button class="w-full text-left p-5 font-semibold text-xl text-gray-800 flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleSection('run')">
+                    <span class="flex items-center gap-3"><i data-lucide="play-circle"></i>Step 4: Run Your Code</span>
+                     <i id="arrow-run" data-lucide="chevron-down" class="transform transition-transform"></i>
+                </button>
+                <div id="content-run" class="collapsible-content border-t border-gray-200">
+                    <button id="run-code" class="w-full text-white font-bold py-3 px-4 rounded-lg text-lg fancy-button">
+                        Execute & Check Result
+                    </button>
+                    <div class="mt-4 p-4 border rounded-lg bg-gray-50 min-h-[100px]">
+                        <h4 class="font-semibold text-lg">Output:</h4>
+                        <pre id="output" class="mt-2 text-gray-700 whitespace-pre-wrap font-mono"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleSection(sectionId) {
+            const content = document.getElementById(`content-${sectionId}`);
+            const arrow = document.getElementById(`arrow-${sectionId}`);
+            content.classList.toggle('open');
+            arrow.classList.toggle('rotate-180');
+        }
+
+        function calculateInteractiveAverage() {
+            const num1 = parseFloat(document.getElementById('num1').value) || 0;
+            const num2 = parseFloat(document.getElementById('num2').value) || 0;
+            const num3 = parseFloat(document.getElementById('num3').value) || 0;
+            
+            const sum = num1 + num2 + num3;
+            const average = sum > 0 ? sum / 3 : 0;
+            
+            document.getElementById('interactive-result').innerText = average.toFixed(2);
+            document.getElementById('interactive-calculation').innerText = `(${num1} + ${num2} + ${num3}) / 3`;
+        }
+        
+        const codeEditor = document.getElementById('code-editor');
+        
+        document.getElementById('run-code').addEventListener('click', () => {
+            const userCode = codeEditor.value.trim();
+            const outputElement = document.getElementById('output');
+            
+            const fullCode = `
+                function calculateAverage(numbers) {
+                  let sum = 0;
+                  for (let i = 0; i < numbers.length; i++) {
+                    sum += numbers[i];
+                  }
+                  ${userCode}
+                  return average;
+                }
+                const myScores = [85, 92, 78, 95, 88];
+                return calculateAverage(myScores);
+            `;
+
+            try {
+                if (!userCode.includes('average')) {
+                    throw new Error("Make sure you create a variable named 'average'.");
+                }
+                
+                const result = new Function(fullCode)();
+
+                if (result === undefined) {
+                    outputElement.textContent = 'Error: The function did not return a value. Did you forget the `return` statement?';
+                    outputElement.className = 'mt-2 text-red-500 whitespace-pre-wrap font-mono';
+                } else if (isNaN(result)) {
+                     outputElement.textContent = 'Output is not a number. Check your calculation logic.';
+                     outputElement.className = 'mt-2 text-red-500 whitespace-pre-wrap font-mono';
+                }
+                else {
+                    outputElement.textContent = `Success! 🎉\n\nThe average of [85, 92, 78, 95, 88] is: ${result}`;
+                    outputElement.className = 'mt-2 text-green-600 whitespace-pre-wrap font-mono';
+                }
+            } catch (error) {
+                outputElement.textContent = `An error occurred: \n${error.message}`;
+                outputElement.className = 'mt-2 text-red-500 whitespace-pre-wrap font-mono';
+            }
+        });
+
+        // Initialize first section to be open
+        window.onload = () => {
+            toggleSection('concept');
+            calculateInteractiveAverage();
+        };
+
+    </script>
+</body>
+</html>
+
